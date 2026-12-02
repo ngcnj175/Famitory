@@ -997,7 +997,16 @@ class GameRenderer {
                 const origShareId = pd.meta.originalShareId;
                 if (origLinkWrap) {
                     origLinkWrap.onclick = origShareId
-                        ? () => window.open(Share.createShortUrl(origShareId), '_blank')
+                        ? async () => {
+                            const available = await Share.isGameAvailable(origShareId);
+                            if (available === true) {
+                                window.open(Share.createShortUrl(origShareId), '_blank');
+                            } else if (available === false) {
+                                App.showToast(AppI18N.t('U557'));
+                            } else {
+                                App.showToast(AppI18N.t('U558'));
+                            }
+                        }
                         : null;
                 }
             } else {

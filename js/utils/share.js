@@ -78,6 +78,19 @@ const Share = {
         }
     },
 
+    // Firebase 上のゲームデータ（games/{id}/data）が存在するか確認
+    // 戻り値: true=存在, false=非公開(data無し), null=確認失敗(未初期化/通信失敗等)
+    async isGameAvailable(id) {
+        if (!window.firebaseDB || !id) return null;
+        try {
+            const snap = await window.firebaseDB.ref('games/' + id + '/data').once('value');
+            return !!snap.val();
+        } catch (e) {
+            console.warn('[Share] isGameAvailable failed:', e);
+            return null;
+        }
+    },
+
     // Firebase の公開データのみ削除（games/{id}/data を消す）
     // いいね数・ハイスコアは残すので、同じ ID で再公開するとそれらが引き継がれる
     async clearGameData(id) {

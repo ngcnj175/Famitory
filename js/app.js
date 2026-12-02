@@ -704,9 +704,15 @@ const App = {
             const origShareId = this.projectData.meta.originalShareId;
             const remixLinkWrap = document.getElementById('remix-link-wrap');
             if (origShareId && remixLinkWrap) {
-                remixLinkWrap.onclick = () => {
-                    const url = Share.createShortUrl(origShareId);
-                    window.open(url, '_blank');
+                remixLinkWrap.onclick = async () => {
+                    const available = await Share.isGameAvailable(origShareId);
+                    if (available === true) {
+                        window.open(Share.createShortUrl(origShareId), '_blank');
+                    } else if (available === false) {
+                        App.showToast(AppI18N.t('U557'));
+                    } else {
+                        App.showToast(AppI18N.t('U558'));
+                    }
                 };
             } else if (remixLinkWrap) {
                 remixLinkWrap.onclick = null;
