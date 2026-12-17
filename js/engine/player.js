@@ -60,6 +60,11 @@ class Player {
         this.invincible = false;
         this.invincibleTimer = 0;
         this.invincibleDuration = 120;
+        // アイテム取得エフェクト（見た目のみ・ダメージ判定には影響しない）
+        this.whiteFlashTimer = 0;       // ライフアップ/武器: 白点滅
+        this.whiteFlashDuration = 12;   // 約0.2秒（白2回点滅）
+        this.transformFlashTimer = 0;   // 変身: 無敵時と同じ明滅
+        this.transformFlashDuration = 24; // 約0.4秒
         this.isKnockback = false; // ノックバック中フラグ
         this.isDead = false;
         this.deathParticles = [];
@@ -138,6 +143,10 @@ class Player {
             }
             return;
         }
+
+        // アイテム取得エフェクトのタイマー更新（描画専用）
+        if (this.whiteFlashTimer > 0) this.whiteFlashTimer--;
+        if (this.transformFlashTimer > 0) this.transformFlashTimer--;
 
         // 無敵時間更新
         if (this.invincible) {
@@ -610,6 +619,7 @@ class Player {
                 if (this.lives < this.maxLives) {
                     this.lives++;
                 }
+                this.whiteFlashTimer = this.whiteFlashDuration;
                 this.playSE('powerup');
                 break;
             case 'clear':
@@ -619,6 +629,7 @@ class Player {
             case 'weapon':
                 // 武器アイテム取得 → 武器使用可能に
                 this.hasWeapon = true;
+                this.whiteFlashTimer = this.whiteFlashDuration;
                 this.playSE('powerup');
                 break;
             case 'bomb':
@@ -676,6 +687,9 @@ class Player {
         this.animFrame = 0;
         this.animTimer = 0;
         this.state = 'idle';
+
+        // 変身エフェクト（見た目のみの明滅。この間にシェイプが切り替わる）
+        this.transformFlashTimer = this.transformFlashDuration;
 
         this.playSE('powerup');
     }
@@ -799,6 +813,11 @@ class Player {
             return;
         }
 
+        // 変身エフェクト: 無敵時と同じ明滅（見た目のみ）
+        if (this.transformFlashTimer > 0 && Math.floor(this.transformFlashTimer / 4) % 2 === 0) {
+            return;
+        }
+
         // 当たり判定の中心座標（下端基準）
         const hitboxCenterX = this.x + this.width / 2;
         const hitboxBottom = this.y + this.height;
@@ -829,12 +848,17 @@ class Player {
             const starColors = ['#FF6B6B', '#FFFF6B', '#6BFF6B', '#6BFFFF'];
             const starPhase = this.starPower ? Math.floor(this.starTimer) % 5 : -1;
 
+            // ライフアップ/武器取得: 可視ピクセルを白く点滅（見た目のみ）
+            const whiteFlash = this.whiteFlashTimer > 0 && Math.floor(this.whiteFlashTimer / 3) % 2 === 0;
+
             for (let y = 0; y < dimension; y++) {
                 for (let x = 0; x < dimension; x++) {
                     const colorIndex = sprite.data[y]?.[x];
                     if (colorIndex >= 0) {
                         // starPhase 4 のときだけ元スプライト色、それ以外は単色サイクル
-                        const color = (starPhase >= 0 && starPhase < 4)
+                        const color = whiteFlash
+                            ? '#FFFFFF'
+                            : (starPhase >= 0 && starPhase < 4)
                             ? starColors[starPhase]
                             : palette[colorIndex];
                         ctx.fillStyle = color;
