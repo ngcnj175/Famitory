@@ -39,9 +39,9 @@ class StageTemplateManager {
             }
 
             // 配置先レイヤーが変わった場合、配置済タイルを bg↔fg 間で移動する
-            // （判定ルールは StageEditor._getTargetLayer と同一）
+            // （判定ルールは StageEditor._getTargetLayer と同一。巣穴は collision:false でも fg 固定）
             const resolveLayer = (tmpl) =>
-                (tmpl?.type === 'material' && tmpl?.config?.collision === false) ? 'bg' : 'fg';
+                (tmpl?.type === 'material' && tmpl?.config?.gimmick !== 'spawner' && tmpl?.config?.collision === false) ? 'bg' : 'fg';
             const oldLayer = resolveLayer(oldTemplate);
             const newLayer = resolveLayer(this.owner.editingTemplate);
             if (oldLayer !== newLayer) {
