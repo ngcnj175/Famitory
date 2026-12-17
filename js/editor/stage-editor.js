@@ -717,7 +717,7 @@ const StageEditor = {
                 }
                 inner += this.renderBlockGauge(this.t('U458'), 'spawnerRate', config.spawnerRate ?? 3, 1, 5);
             }
-            if (!config.gimmick || config.gimmick === 'none' || config.gimmick === 'damage') {
+            if (!config.gimmick || config.gimmick === 'none') {
                 inner += this.renderPassableAndLife(config);
             }
             html += this.renderCard(this.t('U471'), inner);
