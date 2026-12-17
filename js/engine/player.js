@@ -660,10 +660,10 @@ class Player {
         this._dashSpeedAtRelease = this.moveSpeed;
         this._airVx = this.moveSpeed;
 
-        // ライフ（現在値を維持、最大値は新テンプレートに合わせる）
+        // ライフ（新テンプレートのステータスに切り替える）
         const newMaxLives = newTemplate.config?.life ?? 3;
         this.maxLives = newMaxLives;
-        this.lives = Math.min(this.lives, newMaxLives);
+        this.lives = newMaxLives;
 
         // 武器（持っていれば維持、新フォームが武器持ちなら付与）
         this.hasWeapon = this.hasWeapon || (newTemplate.config?.weaponFromStart ?? true);
