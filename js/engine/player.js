@@ -61,8 +61,8 @@ class Player {
         this.invincibleTimer = 0;
         this.invincibleDuration = 120;
         // アイテム取得エフェクト（見た目のみ・ダメージ判定には影響しない）
-        this.whiteFlashTimer = 0;       // ライフアップ/武器: 白点滅
-        this.whiteFlashDuration = 12;   // 約0.2秒（白2回点滅）
+        this.whiteFlashTimer = 0;       // ライフアップ/武器: 白点灯（1回）
+        this.whiteFlashDuration = 10;   // 約0.17秒だけ白く点灯
         this.transformFlashTimer = 0;   // 変身: 無敵時と同じ明滅
         this.transformFlashDuration = 24; // 約0.4秒
         this.isKnockback = false; // ノックバック中フラグ
@@ -848,8 +848,8 @@ class Player {
             const starColors = ['#FF6B6B', '#FFFF6B', '#6BFF6B', '#6BFFFF'];
             const starPhase = this.starPower ? Math.floor(this.starTimer) % 5 : -1;
 
-            // ライフアップ/武器取得: 可視ピクセルを白く点滅（見た目のみ）
-            const whiteFlash = this.whiteFlashTimer > 0 && Math.floor(this.whiteFlashTimer / 3) % 2 === 0;
+            // ライフアップ/武器取得: 可視ピクセルを1回だけ白く点灯（見た目のみ）
+            const whiteFlash = this.whiteFlashTimer > 0;
 
             for (let y = 0; y < dimension; y++) {
                 for (let x = 0; x < dimension; x++) {
