@@ -63,6 +63,8 @@ class Player {
         this.isKnockback = false; // ノックバック中フラグ
         this.isDead = false;
         this.deathParticles = [];
+        // 踏みつけ直後の接触ダメージ無効猶予（バウンド上昇中の再接触で被弾しないため）
+        this.stompGraceTimer = 0;
 
         // デッドアニメ（deathスプライト登録時に演出を差し替え）
         this.deathAnimActive = false;
@@ -172,6 +174,11 @@ class Player {
             if (this.attackTimer <= 0) {
                 this.isAttacking = false;
             }
+        }
+
+        // 踏みつけ猶予タイマー
+        if (this.stompGraceTimer > 0) {
+            this.stompGraceTimer--;
         }
 
         // はしご判定

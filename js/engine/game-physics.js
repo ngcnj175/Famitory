@@ -156,10 +156,14 @@ class GamePhysics {
                     this.owner.player.y + this.owner.player.height < enemy.y + enemy.height * 0.5) {
                     const fromRight = this.owner.player.x > enemy.x;
                     enemy.takeDamage(fromRight);
+                    // 敵の頭上にスナップしてめり込みを解消（バウンド上昇中の再接触による被弾を防ぐ）
+                    this.owner.player.y = enemy.y - this.owner.player.height;
                     this.owner.player.vy = -0.25;
+                    // バウンド上昇フレーム中は接触ダメージを無効化（ライフが残る敵でも安定して踏める）
+                    this.owner.player.stompGraceTimer = 8;
                     this.owner.player.playSE('enemyDefeat');
                     if (enemy.lives <= 0) this.owner.addScore(100);
-                } else if (!this.owner.player.invincible) {
+                } else if (!this.owner.player.invincible && this.owner.player.stompGraceTimer <= 0) {
                     const fromRight = enemy.x > this.owner.player.x;
                     this.owner.player.takeDamage(fromRight);
                 }
