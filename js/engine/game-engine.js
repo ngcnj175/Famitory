@@ -1091,6 +1091,10 @@ const GameEngine = {
             const nestSize = spawner.nestSize || 1;
             enemy.x += (nestSize - enemy.width) / 2;
             enemy.y += (nestSize - enemy.height) / 2;
+            // プレイヤーがいる方向を向いて出現（歩行・とっしん等の初期進行方向を決定）
+            if (this.player) {
+                enemy.facingRight = this.player.x > enemy.x;
+            }
             enemy.spawned = true;
             this.enemies.push(enemy);
             spawner.spawnedEnemies.push(enemy);
