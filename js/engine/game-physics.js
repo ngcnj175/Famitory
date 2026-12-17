@@ -207,6 +207,40 @@ class GamePhysics {
         });
     }
 
+    // ========== ダメージタイル（トゲ）接触判定 ==========
+
+    // プレイヤーがダメージタイルに触れていたら被弾させる
+    // 上に乗る/横から触れる の両方で成立するよう、わずかな余白を付けて判定する
+    checkDamageTiles() {
+        const o = this.owner;
+        if (!o.player || o.player.isDead) return;
+        if (o.player.invincible || o.player.starPower) return;
+        if (!o.damageTiles || o.damageTiles.size === 0) return;
+
+        const margin = 0.1;
+        const p = o.player;
+        const px1 = Math.floor(p.x - margin);
+        const py1 = Math.floor(p.y - margin);
+        const px2 = Math.floor(p.x + (p.width  || 1) - 0.01 + margin);
+        const py2 = Math.floor(p.y + (p.height || 1) - 0.01 + margin);
+
+        for (let ty = py1; ty <= py2; ty++) {
+            for (let tx = px1; tx <= px2; tx++) {
+                const key = `${tx},${ty}`;
+                if (!o.damageTiles.has(key)) continue;
+                // 破壊済みタイルは無効
+                if (o.destroyedTiles && o.destroyedTiles.has(key)) continue;
+                // タイル矩形と余白付きで重なっているか最終確認
+                if (p.x < tx + 1 + margin && p.x + (p.width || 1) > tx - margin &&
+                    p.y < ty + 1 + margin && p.y + (p.height || 1) > ty - margin) {
+                    const fromRight = (tx + 0.5) > (p.x + (p.width || 1) / 2);
+                    p.takeDamage(fromRight);
+                    return;
+                }
+            }
+        }
+    }
+
     // ========== ドロップアイテム生成 ==========
 
     // 敵がドロップするアイテムを出現させる

@@ -685,6 +685,7 @@ const StageEditor = {
                         <option value="spring" ${config.gimmick === 'spring' ? 'selected' : ''}>${this.t('U249')}</option>
                         <option value="door" ${config.gimmick === 'door' ? 'selected' : ''}>${this.t('U250')}</option>
                         <option value="spawner" ${config.gimmick === 'spawner' ? 'selected' : ''}>${this.t('U456')}</option>
+                        <option value="damage" ${config.gimmick === 'damage' ? 'selected' : ''}>${this.t('U605')}</option>
                     </select>
                 </div>
             `;
@@ -716,7 +717,7 @@ const StageEditor = {
                 }
                 inner += this.renderBlockGauge(this.t('U458'), 'spawnerRate', config.spawnerRate ?? 3, 1, 5);
             }
-            if (!config.gimmick || config.gimmick === 'none') {
+            if (!config.gimmick || config.gimmick === 'none' || config.gimmick === 'damage') {
                 inner += this.renderPassableAndLife(config);
             }
             html += this.renderCard(this.t('U471'), inner);
