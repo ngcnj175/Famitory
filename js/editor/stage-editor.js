@@ -724,7 +724,10 @@ const StageEditor = {
             if (!config.gimmick || config.gimmick === 'none') {
                 // 表示は「キャラクターが通れる（= 背景）」。内部は従来通り collision を保持するため極性を反転（collision===false のとき ON）
                 inner += this.renderToggle(this.t('U252'), 'passable', config.collision === false);
-                inner += this.renderSlider(this.t('U253'), 'life', config.life ?? -1, -1, 10);
+                // 耐久性は当たり判定ありのときのみ有効。通れる場合は破壊されないためスライダーを隠す
+                if (config.collision !== false) {
+                    inner += this.renderSlider(this.t('U253'), 'life', config.life ?? -1, -1, 10);
+                }
             }
             html += this.renderCard(this.t('U471'), inner);
         } else if (type === 'item') {
@@ -1013,8 +1016,9 @@ const StageEditor = {
                     if (key === 'passable') {
                         // 「キャラクターが通れる」ON → 背景(collision:false) / OFF → ブロック(collision:true)
                         this.editingTemplate.config.collision = !cb.checked;
-                        // 巣穴は通れる/通れないで耐久性スライダーの表示が変わるため再描画
-                        if (this.editingTemplate.config.gimmick === 'spawner') {
+                        // 通れる/通れないで耐久性スライダーの表示が変わるため再描画（巣穴・通常ブロック共通）
+                        const gm = this.editingTemplate.config.gimmick;
+                        if (gm === 'spawner' || !gm || gm === 'none') {
                             this.renderConfigContent();
                             this.initConfigEvents();
                         }
