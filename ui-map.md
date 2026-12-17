@@ -134,7 +134,6 @@
 | U125 | 追跡 | Chase | HTML text node | index.html | |
 | U126 | 素材設定 | Block Settings | HTML text node | index.html | |
 | U127 | アニメ | Anim | HTML text node | index.html | |
-| U128 | 当たり判定 | Collision | HTML text node | index.html | |
 | U129 | アイテム設定 | Item Settings | HTML text node | index.html | |
 | U130 | 効果 | Effect | HTML text node | index.html | |
 | U131 | ライフアップ | Life Up | HTML text node | index.html | |
@@ -263,7 +262,7 @@
 | U457 | てき | Enemy | JS HTML template (label/option) | stage-editor.js | ✓ |
 | U458 | 頻度 | Frequency | JS message/literal | stage-editor.js | ✓ |
 | U251 | はねる力 | Spring Power | JS message/literal | stage-editor.js | ✓ |
-| U252 | 当たり判定 | Collision | JS message/literal | stage-editor.js | ✓ |
+| U252 | キャラクターが通れる | Character can pass | JS message/literal | stage-editor.js | ✓ |
 | U253 | 耐久性 | Durability | JS message/literal | stage-editor.js | ✓ |
 | U254 | カギ | Key | JS HTML template | stage-editor.js | ✓ |
 | U255 | 最大30字（漢字不可） | Max 60 chars (no Kanji) | JS message/literal | stage-editor.js | ✓ |

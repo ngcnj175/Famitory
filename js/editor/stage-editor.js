@@ -717,7 +717,8 @@ const StageEditor = {
                 inner += this.renderBlockGauge(this.t('U458'), 'spawnerRate', config.spawnerRate ?? 3, 1, 5);
             }
             if (!config.gimmick || config.gimmick === 'none') {
-                inner += this.renderToggle(this.t('U252'), 'collision', config.collision !== false);
+                // 表示は「キャラクターが通れる（= 背景）」。内部は従来通り collision を保持するため極性を反転（collision===false のとき ON）
+                inner += this.renderToggle(this.t('U252'), 'passable', config.collision === false);
                 inner += this.renderSlider(this.t('U253'), 'life', config.life ?? -1, -1, 10);
             }
             html += this.renderCard(this.t('U471'), inner);
@@ -1004,7 +1005,12 @@ const StageEditor = {
             cb.addEventListener('change', () => {
                 const key = cb.dataset.key;
                 if (key && this.editingTemplate?.config) {
-                    this.editingTemplate.config[key] = cb.checked;
+                    if (key === 'passable') {
+                        // 「キャラクターが通れる」ON → 背景(collision:false) / OFF → ブロック(collision:true)
+                        this.editingTemplate.config.collision = !cb.checked;
+                    } else {
+                        this.editingTemplate.config[key] = cb.checked;
+                    }
                 }
             });
         });

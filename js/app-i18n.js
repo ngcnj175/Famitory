@@ -208,7 +208,7 @@ const AppI18N = {
         'U249': { JPN: 'スプリング',          ENG: 'Spring' },
         'U250': { JPN: 'とびら',             ENG: 'Door' },
         'U251': { JPN: 'はねる力',            ENG: 'Spring Power' },
-        'U252': { JPN: '当たり判定',          ENG: 'Collision' },
+        'U252': { JPN: 'キャラクターが通れる',  ENG: 'Character can pass' },
         'U253': { JPN: '耐久性',             ENG: 'Durability' },
         'U254': { JPN: 'カギ',               ENG: 'Key' },
         'U255': { JPN: '最大30字（漢字不可）', ENG: 'Max 60 chars (no Kanji)' },
