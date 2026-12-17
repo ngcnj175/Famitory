@@ -692,12 +692,7 @@ const StageEditor = {
                 inner += this.renderBlockGauge(this.t('U251'), 'springPower', config.springPower ?? 3, 1, 5);
             }
             if (config.gimmick === 'spawner') {
-                // 「キャラクターが通れる（= collision:false）」トグル。ON時は巣穴がソリッドでなくなり破壊不可＝耐久性は無視される
-                inner += this.renderToggle(this.t('U252'), 'passable', config.collision === false);
-                // 耐久性は当たり判定ありのときのみ有効。通れる場合は無視されるためスライダーを隠す
-                if (config.collision !== false) {
-                    inner += this.renderSlider(this.t('U253'), 'life', config.life ?? -1, -1, 10);
-                }
+                inner += this.renderPassableAndLife(config);
                 const templates = App.projectData.templates || [];
                 const enemyTemplates = templates
                     .map((t, i) => ({ t, i }))
@@ -722,12 +717,7 @@ const StageEditor = {
                 inner += this.renderBlockGauge(this.t('U458'), 'spawnerRate', config.spawnerRate ?? 3, 1, 5);
             }
             if (!config.gimmick || config.gimmick === 'none') {
-                // 表示は「キャラクターが通れる（= 背景）」。内部は従来通り collision を保持するため極性を反転（collision===false のとき ON）
-                inner += this.renderToggle(this.t('U252'), 'passable', config.collision === false);
-                // 耐久性は当たり判定ありのときのみ有効。通れる場合は破壊されないためスライダーを隠す
-                if (config.collision !== false) {
-                    inner += this.renderSlider(this.t('U253'), 'life', config.life ?? -1, -1, 10);
-                }
+                inner += this.renderPassableAndLife(config);
             }
             html += this.renderCard(this.t('U471'), inner);
         } else if (type === 'item') {
@@ -850,6 +840,16 @@ const StageEditor = {
                 </label>
             </div>
         `;
+    },
+
+    // 「キャラクターが通れる」トグル＋耐久性スライダー（巣穴・通常ブロック共通）
+    // 通れる(collision:false)ときは破壊されないため耐久性は無視され、スライダーを隠す
+    renderPassableAndLife(config) {
+        let html = this.renderToggle(this.t('U252'), 'passable', config.collision === false);
+        if (config.collision !== false) {
+            html += this.renderSlider(this.t('U253'), 'life', config.life ?? -1, -1, 10);
+        }
+        return html;
     },
 
     // ピクセル単位の実スライダー（射程距離用）
@@ -1016,12 +1016,9 @@ const StageEditor = {
                     if (key === 'passable') {
                         // 「キャラクターが通れる」ON → 背景(collision:false) / OFF → ブロック(collision:true)
                         this.editingTemplate.config.collision = !cb.checked;
-                        // 通れる/通れないで耐久性スライダーの表示が変わるため再描画（巣穴・通常ブロック共通）
-                        const gm = this.editingTemplate.config.gimmick;
-                        if (gm === 'spawner' || !gm || gm === 'none') {
-                            this.renderConfigContent();
-                            this.initConfigEvents();
-                        }
+                        // 通れる/通れないで耐久性スライダーの表示が変わるため再描画
+                        this.renderConfigContent();
+                        this.initConfigEvents();
                     } else {
                         this.editingTemplate.config[key] = cb.checked;
                     }
