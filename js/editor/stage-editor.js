@@ -1041,6 +1041,14 @@ const StageEditor = {
                         this.editingTemplate.config[key] = select.value;
                     }
 
+                    // 当たり判定ありが前提のギミックに変更された場合、collision=false を強制解除
+                    if (key === 'gimmick') {
+                        const solidGimmicks = ['moveH', 'moveV', 'fall', 'ladder', 'spring', 'damage', 'door'];
+                        if (solidGimmicks.includes(select.value)) {
+                            this.editingTemplate.config.collision = true;
+                        }
+                    }
+
                     // itemType縺悟､画峩縺輔ｌ縺溷ｴ蜷医・UI繝ｪ繝輔Ξ繝・す繝･・医Γ繝・そ繝ｼ繧ｸ谺・・陦ｨ遉ｺ/髱櫁｡ｨ遉ｺ・・
                     if (key === 'itemType' || key === 'gimmick' || key === 'move') {
                         this.renderConfigContent();
