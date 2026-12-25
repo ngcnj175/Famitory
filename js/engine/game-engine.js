@@ -447,6 +447,7 @@ const GameEngine = {
         // ゲームオーバー待機状態をリセット
         this.gameOverPending = false;
         this.gameOverWaitTimer = 0;
+        this.timeUpTriggered = false;
 
         // クリア条件関連
         this.isCleared = false;
@@ -823,6 +824,7 @@ const GameEngine = {
                     this.titleState = 'title';
                     this.gameOverTimer = 0;
                     this.gameOverPending = false;
+                    this.timeUpTriggered = false;
                     const overlay = document.getElementById('result-overlay');
                     if (overlay) overlay.classList.add('hidden');
                     app.switchScreen('play');
@@ -867,8 +869,14 @@ const GameEngine = {
                             this.triggerClear();
                         } else {
                             // 通常モード: 時間切れでゲームオーバー
-                            this.gameOverPending = true;
-                            this.gameOverWaitTimer = 30;
+                            // プレイヤーを通常デッドと同じ回転落下にし、TIME OVER表示に切り替える
+                            this.timeUpTriggered = true;
+                            if (this.player && !this.player.isDying) {
+                                this.player.die();
+                            } else if (!this.gameOverPending) {
+                                this.gameOverPending = true;
+                                this.gameOverWaitTimer = 30;
+                            }
                         }
                     }
                 }

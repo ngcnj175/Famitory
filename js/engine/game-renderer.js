@@ -433,7 +433,9 @@ class GameRenderer {
     // ========== ゲームオーバー・クリア演出 ==========
     renderGameOverText() {
         const ctx = this.owner.ctx;
-        const gameOverText = AppI18N.I18N['U398'][AppI18N.currentLang] || 'GAME OVER';
+        const key = this.owner.timeUpTriggered ? 'U398T' : 'U398';
+        const fallback = this.owner.timeUpTriggered ? 'TIME OVER' : 'GAME OVER';
+        const gameOverText = (AppI18N.I18N[key] && AppI18N.I18N[key][AppI18N.currentLang]) || fallback;
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, this.owner.canvas.width, this.owner.canvas.height);
         ctx.font = '16px "Press Start 2P", "BIZ UDPGothic", Arial';

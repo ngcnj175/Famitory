@@ -47,6 +47,7 @@ const AppI18N = {
         'U020': { JPN: 'いいね！',             ENG: 'Like!' },
         'U397': { JPN: 'STAGE CLEAR!',        ENG: 'STAGE CLEAR!' },
         'U398': { JPN: 'GAME OVER',           ENG: 'GAME OVER' },
+        'U398T': { JPN: 'TIME OVER',          ENG: 'TIME OVER' },
         'U449': { JPN: 'PUSH START',          ENG: 'PUSH START' },
         'U450': { JPN: 'PAUSE',               ENG: 'PAUSE' },
         'U451': { JPN: 'Bダッシュ',           ENG: 'B-Dash' },
