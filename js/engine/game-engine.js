@@ -859,25 +859,22 @@ const GameEngine = {
                     this.frameCounter = 0;
                     this.remainingTime--;
 
-                    // タイムアウト処理
-                    if (this.remainingTime <= 0) {
+                    // タイムアウト処理（0到達の瞬間のみ発火）
+                    if (this.remainingTime <= 0 && !this.timeUpTriggered && !this.isCleared) {
                         this.remainingTime = 0;
+                        this.timeUpTriggered = true;
                         const clearCondition = App.projectData.stage.clearCondition || 'none';
                         if (clearCondition === 'survival') {
                             // サバイバルモード: 時間経過でクリア
-                            // サバイバルモード: 時間経過でクリア
                             this.triggerClear();
-                        } else {
-                            // 通常モード: 時間切れでゲームオーバー
-                            // プレイヤーを通常デッドと同じ回転落下にし、TIME OVER表示に切り替える
-                            this.timeUpTriggered = true;
-                            if (this.player && !this.player.isDying) {
-                                this.player.playSE('damage');
-                                this.player.die();
-                            } else if (!this.gameOverPending) {
-                                this.gameOverPending = true;
-                                this.gameOverWaitTimer = 30;
-                            }
+                        } else if (this.player && !this.player.isDying) {
+                            // 通常モード: 通常デッドと同じ回転落下にし、TIME OVER表示へ
+                            this.player.playSE('damage');
+                            this.player.die();
+                        } else if (!this.gameOverPending) {
+                            // 保険: プレイヤー不在時はそのままゲームオーバー遷移
+                            this.gameOverPending = true;
+                            this.gameOverWaitTimer = 30;
                         }
                     }
                 }
