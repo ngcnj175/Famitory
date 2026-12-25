@@ -1264,7 +1264,7 @@ const GameEngine = {
                         if (dist < 0.5) {
                             return false;
                         }
-                        const speed = proj.baseSpeed ?? Math.hypot(proj.vx, proj.vy) || 0.2;
+                        const speed = proj.baseSpeed ?? (Math.hypot(proj.vx, proj.vy) || 0.2);
                         proj.vx = (dx / dist) * speed;
                         proj.vy = (dy / dist) * speed;
                         proj.x += proj.vx;
