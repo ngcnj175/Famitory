@@ -176,8 +176,8 @@ class ProjectileManager {
 
             engine.projectiles.push(projectile);
         } else {
-            // その他: straight / arc - 通常発射
-            engine.projectiles.push({
+            // その他: straight / arc / boomerang - 通常発射
+            const projectile = {
                 x: startX, y: startY,
                 vx: baseSpeed * (facingRight ? 1 : -1),
                 vy: shotType === 'arc' ? -0.15 : 0,
@@ -192,8 +192,13 @@ class ProjectileManager {
                 facingRight: facingRight,
                 shotType: shotType,
                 returning: false,
-                bounceCount: 0
-            });
+                bounceCount: 0,
+                baseSpeed: baseSpeed
+            };
+            if (shotType === 'boomerang' && ownerEnemy) {
+                projectile.ownerEnemy = ownerEnemy;
+            }
+            engine.projectiles.push(projectile);
         }
     }
 }

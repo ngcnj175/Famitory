@@ -1239,17 +1239,36 @@ const GameEngine = {
                     proj.y += proj.vy;
                     break;
                 case 'boomerang':
-                    // ブーメラン: 3タイルで戻る
-                    proj.x += proj.vx;
-                    proj.y += proj.vy;
-                    const boomerangDist = Math.abs(proj.x - proj.startX);
-                    if (!proj.returning && boomerangDist >= 3) {
-                        proj.returning = true;
-                        proj.vx = -proj.vx;
-                    }
-                    // 戻ってきたら消える
-                    if (proj.returning && boomerangDist < 0.5) {
-                        return false;
+                    // ブーメラン: maxRange（ゲージ連動）で折り返し、発射元に戻る
+                    if (!proj.returning) {
+                        proj.x += proj.vx;
+                        proj.y += proj.vy;
+                        const outDist = Math.abs(proj.x - proj.startX);
+                        if (outDist >= proj.maxRange) {
+                            proj.returning = true;
+                        }
+                    } else {
+                        // 復路: 発射元（プレイヤー/敵）を追尾
+                        let targetX = proj.startX;
+                        let targetY = proj.startY ?? proj.y;
+                        if (proj.owner === 'player' && this.player && !this.player.isDying) {
+                            targetX = this.player.x + this.player.width / 2;
+                            targetY = this.player.y + this.player.height / 2;
+                        } else if (proj.owner === 'enemy' && proj.ownerEnemy && !proj.ownerEnemy.isDying) {
+                            targetX = proj.ownerEnemy.x + proj.ownerEnemy.width / 2;
+                            targetY = proj.ownerEnemy.y + proj.ownerEnemy.height / 2;
+                        }
+                        const dx = targetX - (proj.x + 0.5);
+                        const dy = targetY - (proj.y + 0.5);
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 0.5) {
+                            return false;
+                        }
+                        const speed = proj.baseSpeed ?? Math.hypot(proj.vx, proj.vy) || 0.2;
+                        proj.vx = (dx / dist) * speed;
+                        proj.vy = (dy / dist) * speed;
+                        proj.x += proj.vx;
+                        proj.y += proj.vy;
                     }
                     break;
                 case 'pinball':
