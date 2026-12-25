@@ -872,6 +872,7 @@ const GameEngine = {
                             // プレイヤーを通常デッドと同じ回転落下にし、TIME OVER表示に切り替える
                             this.timeUpTriggered = true;
                             if (this.player && !this.player.isDying) {
+                                this.player.playSE('damage');
                                 this.player.die();
                             } else if (!this.gameOverPending) {
                                 this.gameOverPending = true;
