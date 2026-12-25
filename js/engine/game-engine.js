@@ -1349,11 +1349,10 @@ const GameEngine = {
                     proj.y += proj.vy;
                     if (proj.owner === 'player') this.damageTile(tileX, tileY);
                 } else if (shotType === 'boomerang') {
-                    // ブーメラン: 壁で反転
+                    // ブーメラン: 往路の壁ヒットで折り返し（復路は追尾ロジックが方向を毎フレーム再計算）
                     if (proj.owner === 'player') this.damageTile(Math.floor(proj.x + cx), Math.floor(proj.y + cy));
                     if (!proj.returning) {
                         proj.returning = true;
-                        proj.vx = -proj.vx;
                     } else {
                         return false;
                     }
