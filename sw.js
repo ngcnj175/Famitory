@@ -1,6 +1,7 @@
-// network-first戦略のため、このバージョンはオフラインフォールバック用キャッシュの識別子のみ。
-// JS/CSS更新時に手動バンプする必要はなくなった（オンライン時は常に最新を取得）。
-const CACHE_NAME = 'pixel-game-kit-v3.2.2';
+// network-first戦略のため、キャッシュはオフラインフォールバック専用。
+// 仕様アップデートは version.json + app.js の checkForUpdate() が全キャッシュを破棄して反映するので、
+// この CACHE_NAME は手動バンプ不要（固定名でよい）。
+const CACHE_NAME = 'famitory-offline-fallback';
 const urlsToCache = [
     './',
     './index.html',
@@ -9,8 +10,12 @@ const urlsToCache = [
     // ユーティリティ
     './js/utils/storage.js',
     './js/utils/share.js',
+    './js/utils/share-arcade.js',
+    './js/utils/share-highscore.js',
+    './js/utils/color-picker.js',
     // エンジン
     './js/engine/sprite-utils.js',
+    './js/engine/tile-footprint.js',
     './js/engine/audio.js',
     './js/engine/game-engine.js',
     './js/engine/game-renderer.js',
@@ -36,14 +41,19 @@ const urlsToCache = [
     './js/editor/bgm-renderer.js',
     './js/editor/bgm-note-editor.js',
     './js/editor/bgm-editor.js',
+    // 画面
+    './js/screen/arcade.js',
     // UI・アプリ
     './js/ui/controller.js',
     './js/app-i18n.js',
     './js/app-dialogs.js',
     './js/app-project.js',
     './js/app-share.js',
+    './js/app-arcade-panel.js',
+    './js/app-thumbnail.js',
     './js/app.js',
-    './manifest.json'
+    './manifest.json',
+    './version.json'
 ];
 
 // インストール
