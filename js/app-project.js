@@ -238,6 +238,7 @@ const AppProject = {
         const height = stage.height;
 
         // dropItem が旧フォーマット（文字列型）の場合は 'none' にリセット
+        // itemType が廃止された 'easter' の場合は 'coin' にフォールバック
         if (App.projectData.templates) {
             App.projectData.templates.forEach(tmpl => {
                 if (tmpl.type === 'enemy' && tmpl.config) {
@@ -245,6 +246,10 @@ const AppProject = {
                     if (typeof d === 'string' && d !== 'none') {
                         tmpl.config.dropItem = 'none';
                     }
+                }
+                if (tmpl.type === 'item' && tmpl.config?.itemType === 'easter') {
+                    tmpl.config.itemType = 'coin';
+                    delete tmpl.config.easterMessage;
                 }
             });
         }

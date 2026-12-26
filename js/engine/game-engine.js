@@ -1199,14 +1199,6 @@ const GameEngine = {
                 if (this.physics.projectileHits(item, this.player)) {
                     item.collected = true;
 
-                    if (item.itemType === 'easter') {
-                        const message = item.template?.config?.easterMessage || 'ひみつのメッセージ';
-                        this.showEasterMessage(message);
-                        // キーアイテム音を鳴らす
-                        this.player.playSE('keyItem');
-                        return;
-                    }
-
                     // ボム: 画面上の全敵に1ダメージ＋爆発音
                     if (item.itemType === 'bomb') {
                         this.physics.damageAllEnemiesOnScreen(1);

@@ -617,7 +617,7 @@ const StageEditor = {
                         const typeNameMap = {
                             coin: this.t('U221'), muteki: this.t('U222'), lifeup: this.t('U223'),
                             clear: this.t('U224'), weapon: this.t('U225'), bomb: this.t('U226'),
-                            key: this.t('U254'), easter: this.t('U227'),
+                            key: this.t('U254'),
                         };
                         const typeSeq = {};
                         const dropOptions = itemTemplates.map(({ t, i }) => {
@@ -746,20 +746,9 @@ const StageEditor = {
                         <option value="weapon" ${config.itemType === 'weapon' ? 'selected' : ''}>${this.t('U225')}</option>
                         <option value="bomb" ${config.itemType === 'bomb' ? 'selected' : ''}>${this.t('U226')}</option>
                         <option value="key" ${config.itemType === 'key' ? 'selected' : ''}>${this.t('U254')}</option>
-                        <option value="easter" ${config.itemType === 'easter' ? 'selected' : ''}>${this.t('U227')}</option>
                     </select>
                 </div>
             `;
-            if (config.itemType === 'easter') {
-                inner += `
-                    <div class="param-row">
-                        <span class="param-label">${this.t('U445')}</span>
-                        <input type="text" class="param-input" data-key="easterMessage"
-                               value="${config.easterMessage || ''}"
-                               placeholder="${this.t('U255')}">
-                    </div>
-                `;
-            }
             html += this.renderCard(this.t('U471'), inner);
         }
 
