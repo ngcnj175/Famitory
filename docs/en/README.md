@@ -2,7 +2,9 @@
 
 ## What is FAMITORY?
 
-A retro game maker that runs right in your browser.
+A 2D action game creation app that runs right in your browser.
+
+[Open FAMITORY](https://ngcnj175.github.io/Famitory/ ':target=_blank')
 
 ---
 
@@ -10,7 +12,7 @@ A retro game maker that runs right in your browser.
 
 - Draw characters and backgrounds in pixel art
 - Place blocks and enemies to build your very own stages
-- Compose BGM and sound effects yourself
+- Compose BGM yourself
 - Send the game you made to friends with a URL
 
 ---
