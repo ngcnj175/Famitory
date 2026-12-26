@@ -691,7 +691,6 @@ const StageEditor = {
                 </div>
             `;
             if (config.gimmick === 'sign') {
-                inner += this.renderToggle(this.t('U252'), 'passable', config.collision === false);
                 inner += `
                     <div class="param-row">
                         <span class="param-label">${this.t('U445')}</span>
@@ -700,6 +699,7 @@ const StageEditor = {
                                placeholder="${this.t('U255')}">
                     </div>
                 `;
+                inner += this.renderToggle(this.t('U607'), 'signOnce', !!config.signOnce);
             }
             if (config.gimmick === 'spring') {
                 inner += this.renderBlockGauge(this.t('U251'), 'springPower', config.springPower ?? 3, 1, 5);

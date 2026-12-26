@@ -258,21 +258,23 @@ class GamePhysics {
         const py2 = Math.floor(p.y + (p.height || 1) - 0.01);
 
         let touchingKey = null;
+        let touchingData = null;
         for (let ty = py1; ty <= py2 && !touchingKey; ty++) {
             for (let tx = px1; tx <= px2; tx++) {
                 const key = `${tx},${ty}`;
-                if (o.signTiles.has(key)) {
-                    if (p.x < tx + 1 && p.x + (p.width || 1) > tx &&
-                        p.y < ty + 1 && p.y + (p.height || 1) > ty) {
-                        touchingKey = key;
-                        break;
-                    }
+                const data = o.signTiles.get(key);
+                if (!data) continue;
+                if (o.destroyedTiles && o.destroyedTiles.has(key)) continue;
+                if (p.x < tx + 1 && p.x + (p.width || 1) > tx &&
+                    p.y < ty + 1 && p.y + (p.height || 1) > ty) {
+                    touchingKey = key;
+                    touchingData = data;
+                    break;
                 }
             }
         }
 
         if (!touchingKey) {
-            // どの看板にも触れていない → 再発火可能にする
             o.lastSignTileKey = null;
             return;
         }
@@ -280,9 +282,21 @@ class GamePhysics {
         if (touchingKey === o.lastSignTileKey) return;
 
         o.lastSignTileKey = touchingKey;
-        const message = o.signTiles.get(touchingKey) || '';
-        if (message) {
-            o.showEasterMessage(message);
+        if (touchingData.message) {
+            o.showEasterMessage(touchingData.message);
+            if (p.playSE) p.playSE('keyItem');
+
+            if (touchingData.once) {
+                if (!o.destroyedTiles) o.destroyedTiles = new Set();
+                const { originX, originY, size } = touchingData;
+                for (let dy = 0; dy < size; dy++) {
+                    for (let dx = 0; dx < size; dx++) {
+                        const k = `${originX + dx},${originY + dy}`;
+                        o.destroyedTiles.add(k);
+                        o.signTiles.delete(k);
+                    }
+                }
+            }
         }
     }
 

@@ -391,7 +391,7 @@ const GameEngine = {
                     // materialタイプで当たり判定ありの場合のみブロックとみなす
                     if (template && template.type === 'material') {
                         // はしご・とびらは通り抜け可能なのでブロック扱いしない
-                        if (template.config?.gimmick === 'ladder' || template.config?.gimmick === 'door') return false;
+                        if (template.config?.gimmick === 'ladder' || template.config?.gimmick === 'door' || template.config?.gimmick === 'sign') return false;
                         return template.config?.collision !== false;
                     }
                     // テンプレートがない場合（ただのタイル）は当たり判定なしとみなす
@@ -672,11 +672,12 @@ const GameEngine = {
                         const { template: tmpl } = getTemplateFromTileId(tileId);
                         if (tmpl && tmpl.type === 'material' && tmpl.config?.gimmick === 'sign') {
                             const message = tmpl.config.signMessage || '';
+                            const once = !!tmpl.config.signOnce;
                             const sprIdx = tmpl.sprites?.idle?.frames?.[0] ?? tmpl.sprites?.main?.frames?.[0];
                             const size = App.projectData?.sprites?.[sprIdx]?.size === 2 ? 2 : 1;
                             for (let dy = 0; dy < size; dy++) {
                                 for (let dx = 0; dx < size; dx++) {
-                                    this.signTiles.set(`${x + dx},${y + dy}`, message);
+                                    this.signTiles.set(`${x + dx},${y + dy}`, { message, once, originX: x, originY: y, size });
                                 }
                             }
                         }
@@ -693,7 +694,7 @@ const GameEngine = {
                     const tileId = stage.layers.fg[y][x];
                     if (tileId >= 0) {
                         const { template, templateIdx } = getTemplateFromTileId(tileId);
-                        if (template && template.type === 'material' && template.config?.gimmick && template.config.gimmick !== 'none' && template.config.gimmick !== 'ladder' && template.config.gimmick !== 'door' && template.config.gimmick !== 'spawner' && template.config.gimmick !== 'damage') {
+                        if (template && template.type === 'material' && template.config?.gimmick && template.config.gimmick !== 'none' && template.config.gimmick !== 'ladder' && template.config.gimmick !== 'door' && template.config.gimmick !== 'spawner' && template.config.gimmick !== 'damage' && template.config.gimmick !== 'sign') {
                             this.gimmickBlocks.push({
                                 tileX: x,
                                 tileY: y,
