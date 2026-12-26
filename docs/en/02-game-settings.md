@@ -30,3 +30,7 @@ The name of your game.
 ### Creator
 
 The name of the person who made this game — that's you!
+
+### How to Use
+
+Press this to open this manual. Check it here whenever you get stuck.
