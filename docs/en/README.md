@@ -2,7 +2,7 @@
 
 ## What is FAMITORY?
 
-A 2D action game creation app that runs right in your browser.
+A 2D platformer creation app that runs right in your browser.
 
 [Open FAMITORY](https://ngcnj175.github.io/Famitory/ ':target=_blank')
 
