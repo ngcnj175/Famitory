@@ -206,8 +206,8 @@ const GameController = {
     },
 
     onStartPress() {
-        // メッセージウィンドウ表示中はSTART無効
-        if (typeof GameEngine !== 'undefined' && GameEngine.easterMessageActive) return;
+        // 看板メッセージ表示中はSTART無効
+        if (typeof GameEngine !== 'undefined' && GameEngine.signMessageActive) return;
         this.startPressTime = performance.now();
         this.startHolding = true;
 
@@ -358,10 +358,10 @@ const GameController = {
     konamiTimer: null,
 
     press(button) {
-        // メッセージウィンドウ表示中はA/Bで閉じる（プレイヤー操作は抑止）
+        // 看板メッセージ表示中はA/Bで閉じる（プレイヤー操作は抑止）
         if ((button === 'a' || button === 'b') &&
-            typeof GameEngine !== 'undefined' && GameEngine.easterMessageActive) {
-            GameEngine.closeEasterMessage();
+            typeof GameEngine !== 'undefined' && GameEngine.signMessageActive) {
+            GameEngine.closeSignMessage();
             return;
         }
 

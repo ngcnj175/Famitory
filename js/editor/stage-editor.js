@@ -517,7 +517,7 @@ const StageEditor = {
     // メッセージアイテムの文字制限（k8x12フォント対応文字のみ: ひらがな・カタカナ・英数字・基本句読点）
     // 加重カウントで上限60単位（全角=2 / 半角=1 → 全角30字 or 半角60字 相当）
     // 半角判定の範囲は game-renderer.js の isHalfWidth と揃えること
-    _filterEasterMessage(str) {
+    _filterSignMessage(str) {
         if (!str) return str;
         const isHalf = (cp) => (cp >= 0x0020 && cp <= 0x007E) || (cp >= 0xFF61 && cp <= 0xFF9F);
         const isAllowed = (cp) => (
@@ -1067,9 +1067,9 @@ const StageEditor = {
         document.querySelectorAll('.param-input').forEach(input => {
             input.addEventListener('input', () => {
                 const key = input.dataset.key;
-                // メッセージアイテムは漢字不可（ピクセルフォント対応文字のみ）
-                if (key === 'easterMessage' || key === 'signMessage') {
-                    const filtered = this._filterEasterMessage(input.value);
+                // 看板メッセージは漢字不可（ピクセルフォント対応文字のみ）
+                if (key === 'signMessage') {
+                    const filtered = this._filterSignMessage(input.value);
                     if (filtered !== input.value) {
                         const pos = input.selectionStart - (input.value.length - filtered.length);
                         input.value = filtered;

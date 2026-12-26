@@ -248,7 +248,7 @@ class GamePhysics {
     checkSignTiles() {
         const o = this.owner;
         if (!o.player || o.player.isDead) return;
-        if (o.easterMessageActive) return;
+        if (o.signMessageActive) return;
         if (!o.signTiles || o.signTiles.size === 0) return;
 
         const p = o.player;
@@ -283,7 +283,7 @@ class GamePhysics {
 
         o.lastSignTileKey = touchingKey;
         if (touchingData.message) {
-            o.showEasterMessage(touchingData.message);
+            o.showSignMessage(touchingData.message);
             if (p.playSE) p.playSE('keyItem');
 
             if (touchingData.once) {

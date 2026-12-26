@@ -233,7 +233,6 @@
 | U224 | クリア | Clear | JS HTML template | stage-editor.js | ✓ |
 | U225 | 武器 | Weapon | JS HTML template | stage-editor.js | ✓ |
 | U226 | ボム | Bomb | JS HTML template | stage-editor.js | ✓ |
-| U227 | メッセージ | Message | JS HTML template (アイテム種別) | stage-editor.js | ✓ |
 | U228 | 武器 | Weapon | JS message/literal | stage-editor.js | ✓ |
 | U229 | 近接 | Melee | JS HTML template | stage-editor.js | ✓ |
 | U230 | ストレート | Straight | JS HTML template | stage-editor.js | ✓ |
@@ -260,6 +259,8 @@
 | U250 | とびら | Door | JS HTML template | stage-editor.js | ✓ |
 | U456 | 巣穴 | Spawner | JS HTML template (option) | stage-editor.js | ✓ |
 | U605 | トゲ | Spikes | JS HTML template (option) | stage-editor.js | ✓ |
+| U606 | 看板 | Sign | JS HTML template (option) | stage-editor.js | ✓ |
+| U607 | 1回のみ | Once Only | JS HTML template (toggle) | stage-editor.js | ✓ |
 | U457 | てき | Enemy | JS HTML template (label/option) | stage-editor.js | ✓ |
 | U458 | 頻度 | Frequency | JS message/literal | stage-editor.js | ✓ |
 | U251 | はねる力 | Spring Power | JS message/literal | stage-editor.js | ✓ |

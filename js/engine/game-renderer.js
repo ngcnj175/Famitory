@@ -211,9 +211,9 @@ class GameRenderer {
         // 11. UI
         this.renderUI();
 
-        // 12. メッセージウィンドウ
-        if (this.owner.easterMessageActive) {
-            this.renderEasterWindow();
+        // 12. 看板メッセージウィンドウ
+        if (this.owner.signMessageActive) {
+            this.renderSignMessageWindow();
         }
 
     }
@@ -477,11 +477,11 @@ class GameRenderer {
     }
 
     // ========== メッセージウィンドウ ==========
-    renderEasterWindow() {
+    renderSignMessageWindow() {
         const ctx = this.owner.ctx;
         const w = this.owner.canvas.width;
         const h = this.owner.canvas.height;
-        const message = this.owner.easterMessage || '';
+        const message = this.owner.signMessageText || '';
 
         // k8x12: 設計サイズ12pxのビットマップ風フォント。整数倍サイズ(24px=2x)で描画すればピクセル完全。
         // 加重幅で折返す（全角=2単位 / 半角=1単位、1行あたり20単位）。

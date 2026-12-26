@@ -17,8 +17,10 @@ const GameEngine = {
     gimmickBlocks: [],
     ladderTiles: null, // はしごタイルの座標Set
     damageTiles: null, // ダメージタイル（トゲ）の座標Set（key: "x,y"）
-    signTiles: null, // 看板タイルの座標Map（key: "x,y", value: message）
+    signTiles: null, // 看板タイルの座標Map（key: "x,y", value: {message, once, originX, originY, size}）
     lastSignTileKey: null, // 直前に発火した看板タイル（離れるまで再発火しない）
+    signMessageActive: false, // 看板メッセージ表示中
+    signMessageText: null, // 表示中のメッセージ文字列
     doorTiles: null, // とびらタイルの座標Map（key: "x,y", value: spriteData）
     doorFlashTiles: [], // とびら白点滅エフェクト
     doorAnimating: false, // とびら演出中フラグ
@@ -105,8 +107,8 @@ const GameEngine = {
 
     // 一時停止トグル（Startボタン用）
     togglePause() {
-        // メッセージウィンドウ表示中はSTART無効
-        if (this.easterMessageActive) return;
+        // 看板メッセージ表示中はSTART無効
+        if (this.signMessageActive) return;
         // クリア・ゲームオーバー・リザルト中はポーズ機能を無効化
         if (this.titleState === 'clear' || this.titleState === 'gameover' || this.titleState === 'result') {
             return;
@@ -958,17 +960,17 @@ const GameEngine = {
         }
     },
 
-    // メッセージウィンドウを表示（メッセージアイテム取得時）
-    showEasterMessage(message) {
-        this.easterMessage = message;
-        this.easterMessageActive = true;
+    // 看板メッセージウィンドウを表示
+    showSignMessage(message) {
+        this.signMessageText = message;
+        this.signMessageActive = true;
         this.isPaused = true; // ゲームを一時停止
     },
 
-    // メッセージウィンドウを閉じる
-    closeEasterMessage() {
-        this.easterMessageActive = false;
-        this.easterMessage = null;
+    // 看板メッセージウィンドウを閉じる
+    closeSignMessage() {
+        this.signMessageActive = false;
+        this.signMessageText = null;
         this.isPaused = false; // ゲームを再開
     },
 
@@ -1190,8 +1192,8 @@ const GameEngine = {
 
             // プレイヤーとの当たり判定
             if (this.player && !this.player.isDead && !item.collected) {
-                // メッセージウィンドウ表示中は他アイテムを収集しない
-                if (this.easterMessageActive) return;
+                // 看板メッセージ表示中は他アイテムを収集しない
+                if (this.signMessageActive) return;
 
                 // ブロックに遮られている間は取得不可（露出するまで待つ）
                 if (this.physics.isItemOccluded(item)) return;
