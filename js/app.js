@@ -72,6 +72,7 @@ const App = {
         }
 
         this.registerServiceWorker();
+        this.checkForUpdate();
 
         // メッセージアイテム用ピクセルフォントを先読み（Canvas描画のちらつき防止）
         if (document.fonts && document.fonts.load) {
@@ -367,10 +368,41 @@ const App = {
 
     registerServiceWorker() {
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js')
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
                 .then(reg => console.log('SW registered'))
                 .catch(err => console.warn('SW registration failed:', err));
         }
+    },
+
+    // version.json を参照し、前回保存バージョンと差があればキャッシュを破棄して自動リロード。
+    // localStorage の pgk_* (ゲームデータ) は触らない。
+    async checkForUpdate() {
+        try {
+            const res = await fetch('./version.json', { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            const latest = data && data.version;
+            if (!latest) return;
+            const key = 'famitory_app_version';
+            const prev = localStorage.getItem(key);
+            if (prev === latest) return;
+            localStorage.setItem(key, latest);
+            if (prev === null) return; // 初回訪問はリロード不要
+            console.log('[update] ' + prev + ' -> ' + latest + ', clearing caches...');
+            try {
+                if (window.caches && caches.keys) {
+                    const names = await caches.keys();
+                    await Promise.all(names.map(n => caches.delete(n)));
+                }
+            } catch (_) {}
+            try {
+                if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                    const regs = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(regs.map(r => r.unregister()));
+                }
+            } catch (_) {}
+            location.reload();
+        } catch (_) {}
     },
 
     // プレイ専用モードのUI適用（ヘッダーはクリエイターと同じ配置、許可外はグレーアウト）

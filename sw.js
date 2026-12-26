@@ -1,6 +1,6 @@
 // network-first戦略のため、このバージョンはオフラインフォールバック用キャッシュの識別子のみ。
 // JS/CSS更新時に手動バンプする必要はなくなった（オンライン時は常に最新を取得）。
-const CACHE_NAME = 'pixel-game-kit-v3.2.1';
+const CACHE_NAME = 'pixel-game-kit-v3.2.2';
 const urlsToCache = [
     './',
     './index.html',
