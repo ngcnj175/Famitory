@@ -204,7 +204,7 @@ input, textarea, select, button {
     display: none !important;
 }
 
-/* --- 使い方ガイドリンク（クリエーターモードのタイトル画面のみ表示） --- */
+/* --- 使い方ガイドリンク（クリエイターモードのタイトル画面のみ表示） --- */
 #manual-link {
     display: none;
     position: absolute;
@@ -267,7 +267,7 @@ input, textarea, select, button {
     text-decoration: none;
 }
 
-/* --- 編集ラベル (タイトル ✎ / クリエーター ✎) --- */
+/* --- 編集ラベル (タイトル ✎ / クリエイター ✎) --- */
 .edit-label {
     font-size: calc(var(--canvas-css-w, 375px) * 0.028);
     letter-spacing: 0.05em;
