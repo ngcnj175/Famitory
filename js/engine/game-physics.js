@@ -241,6 +241,51 @@ class GamePhysics {
         }
     }
 
+    // ========== 看板タイル接触判定 ==========
+
+    // プレイヤーが看板タイルに触れたらメッセージを表示する
+    // 同じ看板を離れるまで再発火しない
+    checkSignTiles() {
+        const o = this.owner;
+        if (!o.player || o.player.isDead) return;
+        if (o.easterMessageActive) return;
+        if (!o.signTiles || o.signTiles.size === 0) return;
+
+        const p = o.player;
+        const px1 = Math.floor(p.x);
+        const py1 = Math.floor(p.y);
+        const px2 = Math.floor(p.x + (p.width  || 1) - 0.01);
+        const py2 = Math.floor(p.y + (p.height || 1) - 0.01);
+
+        let touchingKey = null;
+        for (let ty = py1; ty <= py2 && !touchingKey; ty++) {
+            for (let tx = px1; tx <= px2; tx++) {
+                const key = `${tx},${ty}`;
+                if (o.signTiles.has(key)) {
+                    if (p.x < tx + 1 && p.x + (p.width || 1) > tx &&
+                        p.y < ty + 1 && p.y + (p.height || 1) > ty) {
+                        touchingKey = key;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!touchingKey) {
+            // どの看板にも触れていない → 再発火可能にする
+            o.lastSignTileKey = null;
+            return;
+        }
+
+        if (touchingKey === o.lastSignTileKey) return;
+
+        o.lastSignTileKey = touchingKey;
+        const message = o.signTiles.get(touchingKey) || '';
+        if (message) {
+            o.showEasterMessage(message);
+        }
+    }
+
     // ========== ドロップアイテム生成 ==========
 
     // 敵がドロップするアイテムを出現させる

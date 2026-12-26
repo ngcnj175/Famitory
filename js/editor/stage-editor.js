@@ -686,9 +686,21 @@ const StageEditor = {
                         <option value="door" ${config.gimmick === 'door' ? 'selected' : ''}>${this.t('U250')}</option>
                         <option value="spawner" ${config.gimmick === 'spawner' ? 'selected' : ''}>${this.t('U456')}</option>
                         <option value="damage" ${config.gimmick === 'damage' ? 'selected' : ''}>${this.t('U605')}</option>
+                        <option value="sign" ${config.gimmick === 'sign' ? 'selected' : ''}>${this.t('U606')}</option>
                     </select>
                 </div>
             `;
+            if (config.gimmick === 'sign') {
+                inner += this.renderToggle(this.t('U252'), 'passable', config.collision === false);
+                inner += `
+                    <div class="param-row">
+                        <span class="param-label">${this.t('U445')}</span>
+                        <input type="text" class="param-input" data-key="signMessage"
+                               value="${config.signMessage || ''}"
+                               placeholder="${this.t('U255')}">
+                    </div>
+                `;
+            }
             if (config.gimmick === 'spring') {
                 inner += this.renderBlockGauge(this.t('U251'), 'springPower', config.springPower ?? 3, 1, 5);
             }
@@ -1047,6 +1059,10 @@ const StageEditor = {
                         if (solidGimmicks.includes(select.value)) {
                             this.editingTemplate.config.collision = true;
                         }
+                        // 看板はデフォルトで通り抜け可能にする
+                        if (select.value === 'sign') {
+                            this.editingTemplate.config.collision = false;
+                        }
                     }
 
                     // itemType縺悟､画峩縺輔ｌ縺溷ｴ蜷医・UI繝ｪ繝輔Ξ繝・す繝･・医Γ繝・そ繝ｼ繧ｸ谺・・陦ｨ遉ｺ/髱櫁｡ｨ遉ｺ・・
@@ -1063,7 +1079,7 @@ const StageEditor = {
             input.addEventListener('input', () => {
                 const key = input.dataset.key;
                 // メッセージアイテムは漢字不可（ピクセルフォント対応文字のみ）
-                if (key === 'easterMessage') {
+                if (key === 'easterMessage' || key === 'signMessage') {
                     const filtered = this._filterEasterMessage(input.value);
                     if (filtered !== input.value) {
                         const pos = input.selectionStart - (input.value.length - filtered.length);
@@ -1664,6 +1680,7 @@ const StageEditor = {
     _getTargetLayer(templateIdx) {
         const tmpl = App.projectData.templates?.[templateIdx];
         if (tmpl?.type === 'material' && tmpl.config?.gimmick === 'spawner') return 'fg';
+        if (tmpl?.type === 'material' && tmpl.config?.gimmick === 'sign') return 'fg';
         if (tmpl?.type === 'material' && tmpl.config?.collision === false) return 'bg';
         return 'fg';
     },

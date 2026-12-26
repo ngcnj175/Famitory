@@ -17,6 +17,8 @@ const GameEngine = {
     gimmickBlocks: [],
     ladderTiles: null, // はしごタイルの座標Set
     damageTiles: null, // ダメージタイル（トゲ）の座標Set（key: "x,y"）
+    signTiles: null, // 看板タイルの座標Map（key: "x,y", value: message）
+    lastSignTileKey: null, // 直前に発火した看板タイル（離れるまで再発火しない）
     doorTiles: null, // とびらタイルの座標Map（key: "x,y", value: spriteData）
     doorFlashTiles: [], // とびら白点滅エフェクト
     doorAnimating: false, // とびら演出中フラグ
@@ -659,6 +661,30 @@ const GameEngine = {
             }
         }
 
+        // 看板タイル初期化
+        this.signTiles = new Map();
+        this.lastSignTileKey = null;
+        if (stage && stage.layers && stage.layers.fg) {
+            for (let y = 0; y < stage.height; y++) {
+                for (let x = 0; x < stage.width; x++) {
+                    const tileId = stage.layers.fg[y][x];
+                    if (tileId >= 0) {
+                        const { template: tmpl } = getTemplateFromTileId(tileId);
+                        if (tmpl && tmpl.type === 'material' && tmpl.config?.gimmick === 'sign') {
+                            const message = tmpl.config.signMessage || '';
+                            const sprIdx = tmpl.sprites?.idle?.frames?.[0] ?? tmpl.sprites?.main?.frames?.[0];
+                            const size = App.projectData?.sprites?.[sprIdx]?.size === 2 ? 2 : 1;
+                            for (let dy = 0; dy < size; dy++) {
+                                for (let dx = 0; dx < size; dx++) {
+                                    this.signTiles.set(`${x + dx},${y + dy}`, message);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // ギミックブロック初期化（はしご、とびら、巣穴は除外。スプリングは片面判定ブロックとして含む）
         this.gimmickBlocks = [];
         if (stage && stage.layers && stage.layers.fg) {
@@ -1081,6 +1107,9 @@ const GameEngine = {
 
         // ダメージタイル（トゲ）接触判定
         this.physics.checkDamageTiles();
+
+        // 看板タイル接触判定
+        this.physics.checkSignTiles();
 
         // カメラ更新：衝突判定後に行い、死亡時は固定
         if (this.player && !this.player.isDead) {

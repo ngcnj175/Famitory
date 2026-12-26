@@ -209,6 +209,7 @@ const AppI18N = {
         'U249': { JPN: 'スプリング',          ENG: 'Spring' },
         'U250': { JPN: 'とびら',             ENG: 'Door' },
         'U605': { JPN: 'トゲ',               ENG: 'Spikes' },
+        'U606': { JPN: '看板',               ENG: 'Sign' },
         'U251': { JPN: 'はねる力',            ENG: 'Spring Power' },
         'U252': { JPN: 'キャラクターが通れる',  ENG: 'Character can pass' },
         'U253': { JPN: '耐久性',             ENG: 'Durability' },
