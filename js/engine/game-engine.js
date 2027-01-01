@@ -1417,6 +1417,7 @@ const GameEngine = {
                     if (m === proj || m._cancelled) continue;
                     if (this.physics.projectileHits(proj, m)) {
                         if (shotType === 'melee') m._cancelled = true;
+                        if (this.player) this.player.playSE('enemyDefeat');
                         return false;
                     }
                 }
