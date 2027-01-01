@@ -228,9 +228,10 @@ class GameRenderer {
         const screenXBase = Math.floor((startX - this.owner.camera.x) * this.owner.TILE_SIZE);
         const screenYBase = Math.floor((startY - this.owner.camera.y) * this.owner.TILE_SIZE);
 
-        for (let y = startY; y < endY; y++) {
+        // 32x32スプライトは左上タイルが可視範囲の1つ外でも右下半分が画面内に残るため、開始を1広げる
+        for (let y = startY - 1; y < endY; y++) {
             if (y < 0 || y >= stage.height) continue;
-            for (let x = startX; x < endX; x++) {
+            for (let x = startX - 1; x < endX; x++) {
                 if (x < 0 || x >= stage.width) continue;
 
                 if (skipDestroyed && this.owner.destroyedTiles.has(`${x},${y}`)) continue;
@@ -273,9 +274,10 @@ class GameRenderer {
         const screenXBase = Math.floor((startX - this.owner.camera.x) * this.owner.TILE_SIZE);
         const screenYBase = Math.floor((startY - this.owner.camera.y) * this.owner.TILE_SIZE);
 
-        for (let y = startY; y < endY; y++) {
+        // 32x32スプライトは左上タイルが可視範囲の1つ外でも右下半分が画面内に残るため、開始を1広げる
+        for (let y = startY - 1; y < endY; y++) {
             if (y < 0 || y >= stage.height) continue;
-            for (let x = startX; x < endX; x++) {
+            for (let x = startX - 1; x < endX; x++) {
                 if (x < 0 || x >= stage.width) continue;
 
                 if (this.owner.destroyedTiles.has(`${x},${y}`)) continue;
