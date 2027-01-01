@@ -44,11 +44,8 @@ class ProjectileManager {
         const meleeH = 1 * spriteSize;
 
         if (shotType === 'spread') {
-            // 拡散: 4方向発射（交互に＋と✕パターン）
-            const counterKey = owner === 'player' ? 'spreadShotCounter' : 'enemySpreadCounter';
-            const isPlus = (engine[counterKey] || 0) % 2 === 0;
-            engine[counterKey] = (engine[counterKey] || 0) + 1;
-            const angles = isPlus ? [0, 90, 180, 270] : [45, 135, 225, 315];
+            // 拡散: 8方向同時発射
+            const angles = [0, 45, 90, 135, 180, 225, 270, 315];
 
             angles.forEach(angle => {
                 const rad = angle * Math.PI / 180;
