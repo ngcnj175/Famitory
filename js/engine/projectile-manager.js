@@ -118,7 +118,7 @@ class ProjectileManager {
                 startX: ownerEntity.x, startY: ownerEntity.y,
                 facingRight: facingRight,
                 shotType: shotType,
-                duration: 15,
+                duration: 30,
                 bounceCount: 0
             };
 

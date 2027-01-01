@@ -1236,7 +1236,12 @@ const GameEngine = {
     },
 
     updateProjectiles() {
+        // 近接は相手の弾を打ち消す（相互・全弾対象）。スナップショットで参照する。
+        const playerMelees = this.projectiles.filter(p => p.shotType === 'melee' && p.owner === 'player');
+        const enemyMelees  = this.projectiles.filter(p => p.shotType === 'melee' && p.owner === 'enemy');
+
         this.projectiles = this.projectiles.filter(proj => {
+            if (proj._cancelled) return false;
             if (proj.age === undefined) proj.age = 0;
             proj.age++;
             const shotType = proj.shotType || 'straight';
@@ -1403,6 +1408,18 @@ const GameEngine = {
             if (shotType === 'pinball' || shotType === 'boomerang' || shotType === 'melee') {
                 proj.prevTouchingEnemies = proj.touchingEnemies ?? new Set();
                 proj.touchingEnemies = new Set();
+            }
+
+            // 近接による相殺: 相手の近接プロジェクタイルと重なっていれば消す（相互）
+            {
+                const opposingMelees = proj.owner === 'player' ? enemyMelees : playerMelees;
+                for (const m of opposingMelees) {
+                    if (m === proj || m._cancelled) continue;
+                    if (this.physics.projectileHits(proj, m)) {
+                        if (shotType === 'melee') m._cancelled = true;
+                        return false;
+                    }
+                }
             }
 
             // プレイヤーのSHOT → 敵との衝突

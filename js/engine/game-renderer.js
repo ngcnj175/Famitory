@@ -593,7 +593,7 @@ class GameRenderer {
                     (obj.itemType === 'transform' ? 'transformItem' : null);
                 const { frames, speed } = this._resolveAnimSlot(template.sprites || {}, preferredSlot);
                 const tick = obj.shotType === 'melee' ? (obj.age || 0) : this.owner.tileAnimationFrame;
-                const animIdx = this._getAnimSpriteIdx(frames, speed, tick, obj.shotType === 'melee');
+                const animIdx = this._getAnimSpriteIdx(frames, speed, tick);
                 if (animIdx >= 0) spriteIdx = animIdx;
             }
         }
