@@ -1459,7 +1459,7 @@ const GameEngine = {
                     if (shotType !== 'melee') {
                         return false;
                     }
-                    // 近接は消えない（durationで消滅）
+                    // 近接は消えない（duration または相殺で消滅）
                 }
             }
 

@@ -460,9 +460,9 @@ class Player {
         if (this.invincible && !this.starPower) return;
 
         this.isAttacking = true;
-        // 近接は武器表示時間（30F）と揃える。他は15F。
+        // 近接は武器表示時間と揃える。他は15F。
         const shotTypeForTimer = this.template?.config?.shotType || 'straight';
-        this.attackTimer = shotTypeForTimer === 'melee' ? 30 : 15;
+        this.attackTimer = shotTypeForTimer === 'melee' ? ProjectileManager.MELEE_DURATION : 15;
         // 連射設定: shotRate 1（50フレーム）～5（10フレーム）
         const shotRateConfig = this.template?.config?.shotRate ?? 3;
         this.attackCooldown = Math.round(50 - (shotRateConfig - 1) * 10); // 1=50, 3=30, 5=10

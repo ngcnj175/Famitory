@@ -4,6 +4,9 @@
  */
 
 class ProjectileManager {
+    // 近接武器の表示時間（フレーム）。攻撃ポーズもこの値に揃える。
+    static MELEE_DURATION = 30;
+
     /**
      * プロジェクタイル生成の統一インターフェース
      * @param {GameEngine} engine ゲームエンジン
@@ -118,7 +121,7 @@ class ProjectileManager {
                 startX: ownerEntity.x, startY: ownerEntity.y,
                 facingRight: facingRight,
                 shotType: shotType,
-                duration: 30,
+                duration: ProjectileManager.MELEE_DURATION,
                 bounceCount: 0
             };
 

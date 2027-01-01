@@ -1229,8 +1229,8 @@ class Enemy {
         const shotType = this.template?.config?.shotType || 'straight';
 
         this.isAttacking = true;
-        // 近接は武器表示時間（30F）と揃える。他は15F。
-        this.attackTimer = shotType === 'melee' ? 30 : 15;
+        // 近接は武器表示時間と揃える。他は15F。
+        this.attackTimer = shotType === 'melee' ? ProjectileManager.MELEE_DURATION : 15;
         this.shotCooldown = this.shotInterval;
         this.animFrame = 0;
         this.animTimer = 0;
