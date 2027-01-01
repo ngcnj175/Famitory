@@ -593,11 +593,9 @@ class GameRenderer {
                     (obj.itemType === 'transform' ? 'transformItem' : null);
                 const { frames, speed } = this._resolveAnimSlot(template.sprites || {}, preferredSlot);
                 if (obj.shotType === 'melee' && frames.length > 0) {
-                    // 近接: 30F(duration) 内で1回再生し、最後のフレームを維持
-                    const MELEE_DURATION = 30;
-                    const interval = Math.max(1, Math.floor(MELEE_DURATION / frames.length));
-                    const idx = frames[Math.min(Math.floor((obj.age || 0) / interval), frames.length - 1)];
-                    if (idx !== undefined) spriteIdx = idx;
+                    // 近接: テンプレートの speed に従い1回再生、以降は最終フレームを維持
+                    const animIdx = this._getAnimSpriteIdx(frames, speed, obj.age || 0, true);
+                    if (animIdx >= 0) spriteIdx = animIdx;
                 } else {
                     const animIdx = this._getAnimSpriteIdx(frames, speed, this.owner.tileAnimationFrame);
                     if (animIdx >= 0) spriteIdx = animIdx;

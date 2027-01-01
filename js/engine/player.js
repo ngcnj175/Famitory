@@ -250,11 +250,11 @@ class Player {
         const spriteSlot = this.getSpriteSlot();
         const frames = this.template?.sprites?.[spriteSlot]?.frames || [];
 
-        // 近接攻撃中は30F内で1回再生＋最終フレーム維持（武器側と揃える）
+        // 近接攻撃中はテンプレートの speed に従って1回再生＋最終フレーム維持
         if (spriteSlot === 'attack' && this.template?.config?.shotType === 'melee' && frames.length > 0) {
             this.animTimer++;
-            const MELEE_DURATION = 30;
-            const interval = Math.max(1, Math.floor(MELEE_DURATION / frames.length));
+            const meleeSpeed = this.template?.sprites?.[spriteSlot]?.speed ?? 4;
+            const interval = Math.max(1, Math.floor(60 / meleeSpeed));
             this.animFrame = Math.min(Math.floor(this.animTimer / interval), frames.length - 1);
             return;
         }
