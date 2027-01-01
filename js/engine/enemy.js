@@ -177,13 +177,23 @@ class Enemy {
         this.updateState();
 
         // アニメーション
-        this.animTimer++;
         const spriteSlot = this.getSpriteSlot();
+        const frames = this.template?.sprites?.[spriteSlot]?.frames || [];
+
+        // 近接攻撃中は30F内で1回再生＋最終フレーム維持（武器側と揃える）
+        if (spriteSlot === 'attack' && this.template?.config?.shotType === 'melee' && frames.length > 0) {
+            this.animTimer++;
+            const MELEE_DURATION = 30;
+            const interval = Math.max(1, Math.floor(MELEE_DURATION / frames.length));
+            this.animFrame = Math.min(Math.floor(this.animTimer / interval), frames.length - 1);
+            return false;
+        }
+
+        this.animTimer++;
         const speed = this.template?.sprites?.[spriteSlot]?.speed ?? 4;
         const interval = Math.floor(60 / speed);
         if (this.animTimer >= interval) {
             this.animTimer = 0;
-            const frames = this.template?.sprites?.[spriteSlot]?.frames || [];
             if (frames.length > 0) {
                 this.animFrame = (this.animFrame + 1) % frames.length;
             }
@@ -1223,6 +1233,7 @@ class Enemy {
         this.attackTimer = shotType === 'melee' ? 30 : 15;
         this.shotCooldown = this.shotInterval;
         this.animFrame = 0;
+        this.animTimer = 0;
         const direction = this.facingRight ? 1 : -1;
         // 速度設定: shotSpeed 1（0.06）～5（0.2）
         const shotSpeedConfig = this.template?.config?.shotSpeed ?? 3;

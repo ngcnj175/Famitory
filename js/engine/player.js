@@ -247,8 +247,19 @@ class Player {
     }
 
     updateAnimation() {
-        this.animTimer++;
         const spriteSlot = this.getSpriteSlot();
+        const frames = this.template?.sprites?.[spriteSlot]?.frames || [];
+
+        // 近接攻撃中は30F内で1回再生＋最終フレーム維持（武器側と揃える）
+        if (spriteSlot === 'attack' && this.template?.config?.shotType === 'melee' && frames.length > 0) {
+            this.animTimer++;
+            const MELEE_DURATION = 30;
+            const interval = Math.max(1, Math.floor(MELEE_DURATION / frames.length));
+            this.animFrame = Math.min(Math.floor(this.animTimer / interval), frames.length - 1);
+            return;
+        }
+
+        this.animTimer++;
         let speed = this.template?.sprites?.[spriteSlot]?.speed ?? 4;
         // ダッシュ中は歩きアニメを速度に合わせて加速（walk登録時のみ、walk状態は接地時のみ成立）
         if (spriteSlot === 'walk' && this.dashSpeed > this.moveSpeed) {
@@ -258,7 +269,6 @@ class Player {
         const interval = Math.max(1, Math.floor(60 / speed));
         if (this.animTimer >= interval) {
             this.animTimer = 0;
-            const frames = this.template?.sprites?.[spriteSlot]?.frames || [];
             if (frames.length > 0) {
                 this.animFrame = (this.animFrame + 1) % frames.length;
             }
@@ -457,6 +467,7 @@ class Player {
         const shotRateConfig = this.template?.config?.shotRate ?? 3;
         this.attackCooldown = Math.round(50 - (shotRateConfig - 1) * 10); // 1=50, 3=30, 5=10
         this.animFrame = 0;
+        this.animTimer = 0;
 
         // SE再生
         this.playSE('attack');
