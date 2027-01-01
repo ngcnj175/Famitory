@@ -1216,12 +1216,13 @@ class Enemy {
         const shotSprite = this.template?.sprites?.shot?.frames?.[0];
         if (shotSprite === undefined) return;
 
+        const shotType = this.template?.config?.shotType || 'straight';
+
         this.isAttacking = true;
-        this.attackTimer = 15;
+        // 近接は武器表示時間（30F）と揃える。他は15F。
+        this.attackTimer = shotType === 'melee' ? 30 : 15;
         this.shotCooldown = this.shotInterval;
         this.animFrame = 0;
-
-        const shotType = this.template?.config?.shotType || 'straight';
         const direction = this.facingRight ? 1 : -1;
         // 速度設定: shotSpeed 1（0.06）～5（0.2）
         const shotSpeedConfig = this.template?.config?.shotSpeed ?? 3;
